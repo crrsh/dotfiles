@@ -28,7 +28,7 @@ vim.opt.inccommand = "split"
 vim.opt.updatetime = 1000
 
 -- keep cursor centered
-vim.opt.scrolloff = 8
+vim.opt.scrolloff = 2
 
 -- make jumplist behave like a stack (like tagstack) and restore cursor position on <C-o>
 vim.opt.jumpoptions = "stack,view"
@@ -45,12 +45,17 @@ vim.opt.splitkeep = "screen"
 -- hide the command line when not in use
 vim.opt.cmdheight = 0
 
+-- ui2
+-- NOTE: will be enabled by default in 0.14
+require("vim._core.ui2").enable({
+	msg = { targets = "msg" },
+})
+
 -- update buffer content when modified externally
 vim.opt.autoread = true
 
 -- set a border for ui consistency
 vim.opt.winborder = "single"
 
--- TODO: uncomment when available in neovim: https://github.com/vim/vim/issues/20049
--- hide annoying messages
--- vim.opt.shortmess:append("u")
+-- disable messages
+vim.opt.shortmess:append("u")

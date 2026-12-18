@@ -1,9 +1,3 @@
-vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, { -- add "CursorHold" to be more aggressive
-	group = vim.api.nvim_create_augroup("autoreload", { clear = true }),
-	desc = "Keep buffer contents updated",
-	command = "if mode() != 'c' | checktime | endif",
-})
-
 local term = vim.api.nvim_create_augroup("term", { clear = true })
 vim.api.nvim_create_autocmd("WinLeave", {
 	group = term,
@@ -39,6 +33,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight when yanking",
 	group = vim.api.nvim_create_augroup("highlightyank", { clear = true }),
 	callback = function()
-		vim.hl.on_yank({ timeout = 100 })
+		vim.hl.hl_op({ timeout = 100 })
 	end,
 })

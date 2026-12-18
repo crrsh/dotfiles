@@ -50,10 +50,11 @@ vim.keymap.set("n", "gV", "`[v`]")
 vim.keymap.set("x", "g/", "<Esc>/\\%V")
 
 -- move between windows
-vim.keymap.set({ "n", "t" }, "<c-h>", "<cmd>wincmd h<cr>")
-vim.keymap.set({ "n", "t" }, "<c-j>", "<cmd>wincmd j<cr>")
-vim.keymap.set({ "n", "t" }, "<c-k>", "<cmd>wincmd k<cr>")
-vim.keymap.set({ "n", "t" }, "<c-l>", "<cmd>wincmd l<cr>")
+-- TODO: bring back and move ctrl-l default?
+-- vim.keymap.set({ "n", "t" }, "<c-h>", "<cmd>wincmd h<cr>")
+-- vim.keymap.set({ "n", "t" }, "<c-j>", "<cmd>wincmd j<cr>")
+-- vim.keymap.set({ "n", "t" }, "<c-k>", "<cmd>wincmd k<cr>")
+-- vim.keymap.set({ "n", "t" }, "<c-l>", "<cmd>wincmd l<cr>")
 
 -- resizing windows
 -- TODO: probably just arrow keys?
