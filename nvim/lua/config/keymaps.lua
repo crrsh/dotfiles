@@ -92,3 +92,8 @@ vim.keymap.set("x", "<a-j>", ":m '>+1<cr>gv=gv")
 vim.keymap.set("x", "<a-k>", ":m '<-2<cr>gv=gv")
 vim.keymap.set("i", "<a-j>", "<esc><cmd>m .+1<cr>==gi")
 vim.keymap.set("i", "<a-k>", "<esc><cmd>m .-2<cr>==gi")
+
+-- comments
+vim.keymap.set("n", "gco", "ox<esc><cmd>normal gcc<cr>fxs", { desc = "Comment below" })
+vim.keymap.set("n", "gcO", "Ox<esc><cmd>normal gcc<cr>fxs", { desc = "Comment above" })
+vim.keymap.set("n", "gcA", "ox<esc><cmd>normal gcc<cr>kJfxs", { desc = "Comment at end of line" })
