@@ -6,7 +6,7 @@ vim.opt.shiftwidth = 4
 
 -- enable cursorline
 vim.opt.cursorline = true
-vim.opt.cursorlineopt = "number"
+vim.opt.cursorlineopt = "screenline,number"
 
 -- disable line wrapping so long lines extend off-screen
 vim.opt.wrap = false
@@ -55,3 +55,6 @@ vim.opt.winborder = "single"
 
 -- disable messages
 vim.opt.shortmess:append("u")
+
+-- global statusline
+vim.o.laststatus = 3
