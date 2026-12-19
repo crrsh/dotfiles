@@ -255,6 +255,38 @@ return {
 
 				Snacks.toggle.option("wrap", { name = "Wrap" }):map("<leader>uw")
 				Snacks.toggle.option("spell", { name = "Spelling" }):map("<leader>us")
+				-- <leader>ul: numbers on/off (restores relative pref)
+				-- <leader>uL: relative/absolute (turns numbers on if off)
+				if vim.g.relnum == nil then
+					vim.g.relnum = false
+				end
+				Snacks.toggle
+					.new({
+						id = "line_number",
+						name = "Line Numbers",
+						get = function()
+							return vim.wo.number or vim.wo.relativenumber
+						end,
+						set = function(state)
+							vim.wo.number = state
+							vim.wo.relativenumber = state and vim.g.relnum
+						end,
+					})
+					:map("<leader>ul")
+				Snacks.toggle
+					.new({
+						id = "relative_number",
+						name = "Relative Number",
+						get = function()
+							return vim.wo.relativenumber
+						end,
+						set = function(state)
+							vim.g.relnum = state
+							vim.wo.number = true
+							vim.wo.relativenumber = state
+						end,
+					})
+					:map("<leader>uL")
 			end,
 		})
 	end,

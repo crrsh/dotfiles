@@ -4,10 +4,6 @@ vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 
--- relative file numbers
-vim.opt.relativenumber = true
-vim.opt.number = true
-
 -- enable cursorline
 vim.opt.cursorline = true
 vim.opt.cursorlineopt = "number"
