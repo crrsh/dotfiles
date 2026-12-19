@@ -1,26 +1,3 @@
--- centered cursor
-vim.keymap.set("n", "<C-d>", "<C-d>zz")
-vim.keymap.set("n", "<C-u>", "<C-u>zz")
-vim.keymap.set("n", "{", "{zz")
-vim.keymap.set("n", "}", "}zz")
-
--- fix indentation on paste
--- TODO: commented out because unpredictable
---       fix this or use smart-indent.nvim and map to =p or something like that
--- local function indent_paste(cmd, register)
--- 	return function()
--- 		local linewise = vim.fn.getregtype(register):sub(1, 1) == "V"
--- 		vim.cmd("normal! " .. cmd)
--- 		if linewise then
--- 			vim.cmd("normal! =`]^") -- fix indent if linewise
--- 		end
--- 	end
--- end
--- vim.keymap.set("n", "p", indent_paste("p", '"'))
---
--- vim.keymap.set("n", "<leader>p", indent_paste('"+p', "+"))
--- vim.keymap.set("n", "<leader>P", indent_paste('"+P', "+"))
-
 -- yank/paste from system clipboard
 vim.keymap.set({ "n", "x" }, "<leader>y", '"+y')
 vim.keymap.set("n", "<leader>Y", '"+y$')
