@@ -29,7 +29,7 @@ return {
 			return not vim.tbl_contains({ "minifiles" }, vim.bo.filetype)
 		end,
 		sources = {
-			default = { "lsp", "path" },
+			default = { "lsp", "path", "snippets" },
 			-- https://cmp.saghen.dev/recipes#exclude-keywords-constants-from-autocomplete
 			providers = {
 				lsp = {
@@ -75,7 +75,7 @@ return {
 		},
 		signature = {
 			enabled = true,
-			trigger = { enabled = false }, -- trigger manually with Ctrl-k
+			trigger = { enabled = false }, -- trigger manually with Ctrl-s
 			window = {
 				border = "none",
 				show_documentation = false,
@@ -91,13 +91,10 @@ return {
 			},
 		},
 		keymap = {
+			["<C-k>"] = false,
 			["<C-space>"] = { "show_documentation", "hide_documentation" },
+			["<C-s>"] = { "show_signature", "hide_signature" },
 			["<C-n>"] = { "show", "select_next", "fallback_to_mappings" },
-			["<C-s>"] = {
-				function(cmp)
-					cmp.show({ providers = { "snippets" } })
-				end,
-			},
 		},
 	},
 	opts_extend = { "sources.default" },
